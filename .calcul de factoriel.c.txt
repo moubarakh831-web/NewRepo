@@ -1,0 +1,23 @@
+//voici deux algorithmes de calcul de factoriel
+include <stdio.h>
+#include <stdlib.h>
+
+int factorial_rec(int n) {
+    if (n==1) return 1;
+   int c=n*factorial_rec(n-1);
+    return c;
+}
+int factorial(int n) {
+    int c=1;
+    for (int i=1; i<=n; i++) {
+        c=c*i;
+    }
+    return c;
+}
+int main(void) {
+    int a=factorial_rec(5);
+    int b=factorial(5);
+    printf("Factorial of 5 is: %d\n",a);
+    printf("Factorial of 5 is: %d\n",b);
+    return 0;
+}
