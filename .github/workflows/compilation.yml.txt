@@ -1,0 +1,24 @@
+name: Compilation C
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Récupérer le code
+      uses: actions/checkout@v4
+
+    - name: Installer GCC (le compilateur C)
+      run: sudo apt-get install -y gcc
+
+    - name: Compiler le code
+      run: gcc main.c -o mon_programme
+
+    - name: Tester le programme
+      run: ./mon_programme
