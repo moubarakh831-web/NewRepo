@@ -1,12 +1,13 @@
 //voici deux algorithmes de calcul de factoriel
 include <stdio.h>
-#include <stdlib.h>
 
+//ici il s'sagit d'une fonction recursive
 int factorial_rec(int n) {
     if (n==1) return 1;
    int c=n*factorial_rec(n-1);
     return c;
 }
+//ici il s'agit d'une fonction itereative
 int factorial(int n) {
     int c=1;
     for (int i=1; i<=n; i++) {
@@ -21,3 +22,4 @@ int main(void) {
     printf("Factorial of 5 is: %d\n",b);
     return 0;
 }
+//les deux fonction ont les memes sorties
