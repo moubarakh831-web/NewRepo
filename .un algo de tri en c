@@ -1,0 +1,97 @@
+//un algorithme de tri tres efficace
+#include <stdio.h>
+
+#define PARTS 4
+#define LIMIT 10000
+
+long long sort(int a[], int n) {
+    static int result[LIMIT];
+    int pos[PARTS], end[PARTS];
+    long long count = 0;
+
+    if (n < 2) return 0;
+
+    // on divise notre chaine en partie et trier chaque partie
+    for (int g = 0; g < PARTS; g++) {
+        int left = g * n / PARTS;
+        pos[g] = left;
+        end[g] = (g + 1) * n / PARTS;
+
+        for (int i = left + 1; i < end[g]; i++) {
+            int v = a[i];
+            int j = i;
+
+            while (j > left) {
+                count++;
+                if (a[j - 1] <= v) break;
+
+                a[j] = a[j - 1];
+                j--;
+            }
+            a[j] = v;
+        }
+    }
+
+    // ici c'est la phase fusion
+    for (int i = 0; i < n; i++) {
+        int best = -1;
+
+        for (int g = 0; g < PARTS; g++) {
+            if (pos[g] == end[g]) continue;
+
+            if (best == -1) {
+                best = g;
+            } else {
+                count++;
+                if (a[pos[g]] < a[pos[best]]) {
+                    best = g;
+                }
+            }
+        }
+
+        result[i] = a[pos[best]];
+        pos[best]++;
+    }
+
+    for (int i = 0; i < n; i++) {
+        a[i] = result[i];
+    }
+
+    return count;
+}
+
+int main(void) {
+    //on test notre fonction
+    int example[] = {8, 3, 6, 1, 7, 2, 5, 4};
+    int sizes[] = {1000, 5000, 10000};
+    static int a[LIMIT];
+
+    sort(example, 8);
+    printf("Sorted:");
+    for (int i = 0; i < 8; i++) {
+        printf(" %d", example[i]);
+    }
+    puts("");
+
+    puts("N       Comparisons");
+    for (int t = 0; t < 3; t++) {
+        int n = sizes[t];
+
+        for (int i = 0; i < n; i++) {
+            a[i] = n - i;
+        }
+
+        long long count = sort(a, n);
+//test d'erreur
+        for (int i = 0; i < n; i++) {
+            if (a[i] != i + 1) {
+                puts("Sorting error");
+                return 1;
+            }
+        }
+
+        printf("%-7d %lld\n", n, count);
+    }
+
+    return 0;
+}
